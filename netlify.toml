@@ -1,0 +1,86 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/index"
+  to = "/index.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/index/"
+  to = "/index.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about/"
+  to = "/about.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact/"
+  to = "/contact.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy/"
+  to = "/privacy.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/reviews-understanding-host-rating-system"
+  to = "/reviews-understanding-host-rating-system.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/reviews-understanding-host-rating-system/"
+  to = "/reviews-understanding-host-rating-system.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/book-venues-birthdays-reunions-showers-weddings"
+  to = "/book-venues-birthdays-reunions-showers-weddings.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/book-venues-birthdays-reunions-showers-weddings/"
+  to = "/book-venues-birthdays-reunions-showers-weddings.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/how-pays-hosts-income-model"
+  to = "/how-pays-hosts-income-model.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/how-pays-hosts-income-model/"
+  to = "/how-pays-hosts-income-model.html"
+  status = 301
+  force = true
