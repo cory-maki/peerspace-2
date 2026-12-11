@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Peerspace | Marketplace for Social Events</title>
+<meta name="description" content="How Peerspace works for birthdays, reunions, showers, and weddings: who hosts, how pricing and payouts work, and how to read host reviews."/>
+<link rel="canonical" href="https://peerspace-2.netlify.app/index.html"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="icon" href="favicon.ico" sizes="48x48"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32"/>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+<link rel="stylesheet" href="assets/style.css"/>
+
+<script>
+/* Optional: load social + press links from Supabase. Leave SUPABASE_URL empty to keep the static links below. */
+(function(){
+  const SUPABASE_URL='', SUPABASE_ANON_KEY='', CLIENT_ID='';
+  if(!SUPABASE_URL)return;
+  const s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+  s.onload=async function(){
+    const _sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    const[{data:soc},{data:news}]=await Promise.all([
+      _sb.from('social_media').select('*').eq('client_id',CLIENT_ID),
+      _sb.from('news_links').select('*').eq('client_id',CLIENT_ID)
+    ]);
+    const render=(id,data)=>{const el=document.getElementById(id);if(!el||!data||!data.length)return;el.innerHTML='';
+      data.forEach(l=>{const a=document.createElement('a');a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';a.title=l.name;
+        const im=document.createElement('img');im.src=l.icon;im.alt=l.name;im.style.cssText='width:30px;height:30px;border-radius:4px';a.appendChild(im);el.appendChild(a);});};
+    render('sml-soc-home',soc);render('sml-news-home',news);
+  };
+  document.head.appendChild(s);
+})();
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://peerspace-2.netlify.app/index.html#organization",
+   "name": "Peerspace",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://peerspace-2.netlify.app/assets/peerspace-logo.png",
+    "width": 600,
+    "height": 148
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "San Francisco",
+    "addressRegion": "CA",
+    "addressCountry": "US"
+   },
+   "sameAs": [
+    "https://www.instagram.com/peerspace/",
+    "https://www.facebook.com/peerspace/",
+    "https://www.linkedin.com/company/peerspace",
+    "https://x.com/peerspace",
+    "https://www.youtube.com/@peerspace",
+    "https://www.tiktok.com/@peerspace",
+    "https://www.webull.com/news/15508430142956544",
+    "https://prnewswire.com/news-releases/peerspace-announces-a-new-partnership-with-bookingcom-302087973.html",
+    "https://www.prnewswire.com/news-releases/peerspace-announces-2025-open-door-awards-showcasing-the-most-extraordinary-venues-for-rent-in-the-world-302428988.html",
+    "https://www.peerspace.com/blog/peerspace-announces-kevin-yuann-as-ceo"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://peerspace-2.netlify.app/index.html#website",
+   "url": "https://peerspace-2.netlify.app/index.html",
+   "name": "Peerspace",
+   "description": "Marketplace for Social Events",
+   "datePublished": "2026-10-20",
+   "publisher": {
+    "@id": "https://peerspace-2.netlify.app/index.html#organization"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://peerspace-2.netlify.app/index.html#webpage",
+   "url": "https://peerspace-2.netlify.app/index.html",
+   "name": "Peerspace | Marketplace for Social Events",
+   "description": "How Peerspace works for birthdays, reunions, showers, and weddings: who hosts, how pricing and payouts work, and how to read host reviews.",
+   "isPartOf": {
+    "@id": "https://peerspace-2.netlify.app/index.html#website"
+   },
+   "about": {
+    "@id": "https://peerspace-2.netlify.app/index.html#organization"
+   },
+   "datePublished": "2026-10-20"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<!-- ══ STICKY NAV ══════════════════════════════════════════════════ -->
+<nav id="main-nav">
+  <a class="nav-logo" href="index.html"><img src="assets/peerspace-wordmark-white.svg" alt="Peerspace" width="94" height="23"/></a>
+  <ul class="nav-links">
+    <li><a class="active" href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ═══════════════════════════════════════════════════════ -->
+<div class="h-hero">
+  <div class="h-inner">
+    <div class="h-photo"><img src="images/hero.jpg" alt="Peerspace"/></div>
+    <div>
+      <h1 class="h-name">Peerspace</h1>
+      <p class="h-role">Marketplace for Social Events</p>
+      <p class="h-desc">Peerspace is a marketplace where hosts list event venues, restaurants, bars, rooftops, gardens, and studios, and event planners, families, and friends book them by the hour for birthdays, reunions, weddings, and baby showers. Founded in San Francisco in 2014, Peerspace reports more than 50,000 spaces across seven countries. This site looks at Peerspace through the lens of social events: where celebrations happen, how hosts price and run them, and how reviews help guests choose a space.</p>
+      <div class="h-loc">San Francisco, California</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ABOUT TEASER ═══════════════════════════════════════════════ -->
+<div class="h-about">
+  <div class="ha-inner">
+    <div class="ha-text">
+      <p class="eyebrow">The Host Side</p>
+      <h2 class="sec-title">Who lists on Peerspace, and who books</h2>
+      <p>Every booking on Peerspace starts with a host. Homeowners, studio operators, restaurant and bar owners, and venue managers create listings, set hourly prices and space rules, and decide which requests to accept. The people booking those spaces include event planners, along with families and friends organizing birthday parties, family and class reunions, engagement parties, rehearsal dinners, bridal showers, baby showers, and small weddings.</p>
+      <p>The San Francisco company reports more than $500 million paid to hosts since its founding. That figure describes the marketplace as a whole, and results for any single host vary with the space, its location, and local demand. A <a href="about.html">closer look at how the Peerspace community works</a> covers hosts, guests, and the rating system together.</p>
+      <p>Listing is free, and guests pay through the platform before each booking takes place. For a step-by-step view of pricing, fees, and payout timing, see <a href="how-pays-hosts-income-model.html">how Peerspace pays its hosts</a>.</p>
+      <a class="ha-link" href="about.html">Learn more →</a>
+    </div>
+    <div><img class="ha-photo" src="images/hero-secondary.jpg" alt="Peerspace"/></div>
+  </div>
+</div>
+
+<!-- ══ SOCIAL + PRESS ACCORDION ═══════════════════════════════════ -->
+<div class="acc-section" style="background:var(--off)">
+  <div class="acc-wrap">
+    <button class="acc-btn" onclick="tog(this,'s-home')">Follow Peerspace on Social Media <span class="chevron">&#8964;</span></button>
+    <div class="acc-body" id="s-home"><div id="sml-soc-home" class="social-media-list"><a class="sml-pill" href="https://www.instagram.com/peerspace/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="sml-pill" href="https://www.facebook.com/peerspace/" target="_blank" rel="noopener noreferrer">Facebook</a><a class="sml-pill" href="https://www.linkedin.com/company/peerspace" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="sml-pill" href="https://x.com/peerspace" target="_blank" rel="noopener noreferrer">X</a><a class="sml-pill" href="https://www.youtube.com/@peerspace" target="_blank" rel="noopener noreferrer">YouTube</a><a class="sml-pill" href="https://www.tiktok.com/@peerspace" target="_blank" rel="noopener noreferrer">TikTok</a></div></div>
+    <button class="acc-btn" onclick="tog(this,'n-home')">Peerspace in the Press <span class="chevron">&#8964;</span></button>
+    <div class="acc-body" id="n-home"><div id="sml-news-home" class="social-media-list"><a class="sml-pill" href="https://www.webull.com/news/15508430142956544" target="_blank" rel="noopener noreferrer">PR Newswire: All Inclusive Venues launch (via Webull)</a><a class="sml-pill" href="https://prnewswire.com/news-releases/peerspace-announces-a-new-partnership-with-bookingcom-302087973.html" target="_blank" rel="noopener noreferrer">PR Newswire: Peerspace partners with Booking.com</a><a class="sml-pill" href="https://www.prnewswire.com/news-releases/peerspace-announces-2025-open-door-awards-showcasing-the-most-extraordinary-venues-for-rent-in-the-world-302428988.html" target="_blank" rel="noopener noreferrer">PR Newswire: 2025 Open Door Awards</a><a class="sml-pill" href="https://www.peerspace.com/blog/peerspace-announces-kevin-yuann-as-ceo" target="_blank" rel="noopener noreferrer">Peerspace Blog: Kevin Yuann named CEO</a></div></div>
+  </div>
+</div>
+
+<!-- ══ LATEST ARTICLES ════════════════════════════════════════════ -->
+<div class="h-press">
+  <div class="pi">
+    <p class="eyebrow">Social Events</p>
+    <h2 class="sec-title">Birthdays, reunions, showers, and weddings on Peerspace</h2>
+    <div class="cards">
+      <a class="card card-article" href="reviews-understanding-host-rating-system.html">
+        <div class="ct-img"><img src="images/article-1.jpg" alt="Peerspace Reviews: How to Read Host Ratings Before Booking a Celebration"/></div>
+        <div class="cb">
+          <div class="cb-pub">Reviews and Ratings</div>
+          <div class="cb-hl">Peerspace Reviews: How to Read Host Ratings Before Booking a Celebration</div>
+          <div class="cb-yr">October 27, 2026</div>
+        </div>
+      </a>
+      <a class="card card-article" href="book-venues-birthdays-reunions-showers-weddings.html">
+        <div class="ct-img"><img src="images/article-2.jpg" alt="How to Book a Peerspace Venue for Birthdays, Reunions, Showers, and Weddings"/></div>
+        <div class="cb">
+          <div class="cb-pub">Social Events</div>
+          <div class="cb-hl">How to Book a Peerspace Venue for Birthdays, Reunions, Showers, and Weddings</div>
+          <div class="cb-yr">November 10, 2026</div>
+        </div>
+      </a>
+      <a class="card card-article" href="how-pays-hosts-income-model.html">
+        <div class="ct-img"><img src="images/article-3.jpg" alt="How Peerspace Pays Hosts: The Income Model Behind Event Bookings"/></div>
+        <div class="cb">
+          <div class="cb-pub">Hosting</div>
+          <div class="cb-hl">How Peerspace Pays Hosts: The Income Model Behind Event Bookings</div>
+          <div class="cb-yr">November 19, 2026</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONTACT TEASER ═════════════════════════════════════════════ -->
+<div class="h-contact">
+  <div class="hc-inner">
+    <div>
+      <p class="eyebrow">Get in Touch</p>
+      <h2 class="sec-title">Contact</h2>
+      <form class="cf" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="contact"/><p style="display:none"><label>Leave blank <input name="bot-field"/></label></p>
+        <div><label>Your Name</label><input type="text" name="name" placeholder="Your name" required/></div>
+        <div><label>Email</label><input type="email" name="email" placeholder="email@example.com" required/></div>
+        <div><label>Message</label><textarea name="message" placeholder="Your message..." required></textarea></div>
+        <button class="btn-sm" type="submit">Send Message</button><p class="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="hcp">
+      <h3 class="hc-title">Let's connect.</h3>
+      <p>Have a question about hosting, reviews, or booking a space for a birthday, reunion, shower, or wedding event? Send a message using the form. For help with an existing reservation or listing, contact Peerspace support through your account.</p>
+     
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 Peerspace. All rights reserved. &nbsp;|&nbsp; <a href="privacy.html">Privacy Policy</a></p>
+</footer>
+
+<script>
+function tog(btn,id){
+  const c=document.getElementById(id),open=c.classList.contains('open');
+  document.querySelectorAll('.acc-body').forEach(e=>e.classList.remove('open'));
+  document.querySelectorAll('.acc-btn').forEach(e=>e.classList.remove('open'));
+  if(!open){c.classList.add('open');btn.classList.add('open');}
+}
+</script>
+<script>
+document.querySelectorAll('form[data-netlify]').forEach(f=>f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn=f.querySelector('button'),msg=f.querySelector('.form-msg');
+  btn.disabled=true;
+  try{
+    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
+    if(!r.ok)throw 0;
+    f.reset();msg.textContent='Thanks, your message has been sent.';
+  }catch(_){msg.textContent='Sorry, something went wrong. Please try again.';}
+  btn.disabled=false;
+}));
+</script>
+</body>
+</html>
